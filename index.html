@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThermalSync | Next-Gen GPU Cooling Solutions</title>
+    <style>
+        :root {
+            --primary: #00e5ff;
+            --bg-dark: #0a0f14;
+            --text-light: #f8f9fa;
+            --text-gray: #a0aab2;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            margin: 0;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--primary);
+        }
+        .hero {
+            text-align: center;
+            padding: 100px 0;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        .btn {
+            background-color: var(--primary);
+            color: #000;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 60px 0;
+        }
+        .card {
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .card h3 {
+            color: var(--primary);
+            margin-top: 0;
+        }
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">ThermalSync</div>
+            <nav>
+                <a href="#" style="color: var(--text-light); text-decoration: none; margin-left: 20px;">Tech Specs</a>
+                <a href="#" style="color: var(--text-light); text-decoration: none; margin-left: 20px;">Contact</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <h1>Redefining AI Compute Cooling</h1>
+            <p>ThermalSync delivers ultra-efficient thermal management for next-generation GPU clusters. Maximize performance, minimize energy consumption.</p>
+            <a href="#" class="btn">Explore Solutions</a>
+        </section>
+
+        <section class="features">
+            <div class="card">
+                <h3>High Efficiency</h3>
+                <p>Advanced liquid-cooling architecture reduces PUE by up to 40%, ensuring your AI training runs at peak thermal limits without throttling.</p>
+            </div>
+            <div class="card">
+                <h3>Smart Monitoring</h3>
+                <p>Real-time telemetry integration allows for dynamic heat dissipation adjustments, tailored specifically for heavy GPU workloads.</p>
+            </div>
+            <div class="card">
+                <h3>Eco-Friendly</h3>
+                <p>Designed with sustainability in mind, significantly lowering the carbon footprint of large-scale data centers.</p>
+            </div>
+        </section>
+
+        <footer>
+            &copy; 2026 ThermalSync. All rights reserved. | Designed for the Future of AI.
+        </footer>
+    </div>
+
+</body>
+</html>
