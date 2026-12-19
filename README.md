@@ -23,12 +23,12 @@ python3 -m http.server 8000
 1. 在 GitHub 仓库打开 **Settings → Pages**。
 2. 将 **Source** 设为 **Deploy from a branch**。
 3. 选择 `main` 分支和 `/ (root)` 目录并保存。
-4. 在 **Custom domain** 中填写 `thermal.us` 并保存。仓库根目录的 `CNAME` 文件已包含此域名。
+4. 在 **Custom domain** 中填写 `thermalsync.us` 并保存。仓库根目录的 `CNAME` 文件已包含此域名。
 5. 等待 DNS 生效和 GitHub Pages 部署完成后，开启 **Enforce HTTPS**。
 
 ## Cloudflare DNS
 
-在 Cloudflare 的 **DNS → Records** 中，为根域名 `thermal.us` 添加以下四条 `A` 记录：
+在 Cloudflare 的 **DNS → Records** 中，为根域名 `thermalsync.us` 添加以下四条 `A` 记录：
 
 | 类型 | 名称 | IPv4 地址 |
 | --- | --- | --- |
