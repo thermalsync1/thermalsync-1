@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta name="theme-color" content="#071426">
-	<meta name="description" content="ThermalPulse-X is a concept-stage rack-level thermal buffer designed to smooth AI data-center cooling peaks with cascaded phase-change materials." />
-	<title>ThermalPulse-X — A thermal flywheel for AI racks</title>
+	<meta name="description" content="ThermalPulse-X is a concept-stage rack-side PCM buffer for short thermal peaks in liquid-cooled AI systems." />
+	<title>ThermalPulse-X — Rack-side thermal buffer concept</title>
 	<style>
 		:root {
 			color-scheme: dark;
@@ -198,6 +198,28 @@
 		.revenue-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-content: center; }
 		.revenue-item { display: flex; align-items: center; gap: 9px; color: #d8e6dc; font-size: .72rem; }
 		.revenue-item i { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+		.reference-section { border-top: 1px solid var(--line); }
+		.reference-heading { max-width: 760px; margin-bottom: 34px; }
+		.reference-heading h2 { margin: 10px 0; font-size: clamp(1.9rem, 3.5vw, 3rem); line-height: 1.08; }
+		.reference-heading p { max-width: 700px; margin: 0; color: var(--muted); }
+		.system-map { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+		.system-node { min-height: 156px; padding: 21px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+		.system-node small { color: var(--mint); font-size: .66rem; font-weight: 750; letter-spacing: .12em; }
+		.system-node h3 { margin: 13px 0 7px; font-size: .92rem; }
+		.system-node p { margin: 0; color: var(--muted); font-size: .73rem; }
+		.buffer-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 42px; align-items: start; }
+		.buffer-equation { margin: 22px 0 12px; color: var(--lime); font: 600 1.45rem/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; }
+		.buffer-equation-note, .source-note { color: var(--dim); font-size: .72rem; }
+		.buffer-table { width: 100%; border-collapse: collapse; font-size: .75rem; }
+		.buffer-table th, .buffer-table td { padding: 12px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+		.buffer-table th { color: var(--dim); font-size: .64rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+		.buffer-table td { color: #d3dfd8; }
+		.buffer-table td:first-child { color: var(--ink); font-weight: 680; }
+		.control-grid, .boundary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+		.control-item, .boundary-item { padding-top: 16px; border-top: 2px solid rgba(115,229,180,.42); }
+		.control-item h3, .boundary-item h3 { margin: 0 0 9px; font-size: .92rem; }
+		.control-item p, .boundary-item p { margin: 0; color: var(--muted); font-size: .76rem; }
+		.reference-citation { margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--dim); font-size: .68rem; }
 
 		.closing { padding: 40px 0 92px; }
 		.closing-card { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 48px; border: 1px solid rgba(183,243,107,.18); border-radius: 18px; background: linear-gradient(112deg, #10243b, #0c1a2c); }
@@ -228,6 +250,7 @@
 			.step:nth-child(2) .step-arrow { display: none; }
 			.market-grid { grid-template-columns: 1fr; }
 			.market-card { min-height: auto; }
+			.buffer-layout { grid-template-columns: 1fr; gap: 24px; }
 		}
 		@media (max-width: 640px) {
 			.wrap { width: min(var(--max), calc(100% - 34px)); }
@@ -282,6 +305,11 @@
 			.closing-card { align-items: flex-start; flex-direction: column; padding: 30px 23px; }
 			.footer-row { align-items: flex-start; flex-direction: column; justify-content: center; padding: 18px 0; }
 			.footer-disclaimer { text-align: left; }
+			.system-map { grid-template-columns: 1fr 1fr; }
+			.system-node { min-height: 145px; padding: 15px; }
+			.control-grid, .boundary-grid { grid-template-columns: 1fr; gap: 20px; }
+			.buffer-table { font-size: .68rem; }
+			.buffer-table th, .buffer-table td { padding: 10px 6px; }
 		}
 		@media (prefers-reduced-motion: reduce) {
 			*, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -351,9 +379,9 @@
 			<div class="wrap hero-grid">
 				<div>
 					<div class="season-tag"><i></i> Conrad Challenge 2026–27 <span>·</span> Energy &amp; Environment</div>
-					<h1 data-i18n="heroTitle">A thermal<br><span>flywheel</span><br>for AI racks.</h1>
-					<p class="hero-subtitle" data-i18n="heroSubtitle">Build cooling for average load. Absorb peaks at the rack.</p>
-					<p class="hero-copy" data-i18n="heroCopy">AI workloads can surge in seconds. ThermalPulse-X is a rack-level buffer concept designed to smooth those heat spikes—before they become a cooling-plant problem.</p>
+					<h1 data-i18n="heroTitle">A rack-side<br><span>thermal buffer</span><br>for AI cooling.</h1>
+					<p class="hero-subtitle" data-i18n="heroSubtitle">A PCM concept for short heat spikes in liquid-cooled racks.</p>
+					<p class="hero-copy" data-i18n="heroCopy">ThermalPulse-X explores staged phase-change materials for short heat loads in liquid-cooled AI racks. Performance, pressure drop and recovery time still need to be tested.</p>
 					<div class="hero-actions">
 						<a class="button" href="#how"><span data-i18n="heroHow">See how it works</span> <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a>
 						<a class="button ghost" href="#validation" data-i18n="heroValidation">Our validation plan</a>
@@ -433,9 +461,13 @@
 				<div class="page-hub-head"><div><div class="eyebrow"><span class="lang-zh">项目板块</span><span class="lang-en">Explore the project</span></div><h2><span class="lang-zh">按主题深入了解</span><span class="lang-en">Explore by topic</span></h2></div></div>
 				<div class="page-hub-grid">
 					<a class="page-hub-card" href="#challenge"><small>01 / CHALLENGE</small><strong><span class="lang-zh">项目挑战</span><span class="lang-en">The challenge</span></strong><span><span class="lang-zh">理解算力峰值与冷却响应错位</span><span class="lang-en">Understand the timing gap</span></span></a>
-					<a class="page-hub-card" href="#how"><small>02 / SYSTEM</small><strong><span class="lang-zh">工作原理</span><span class="lang-en">How it works</span></strong><span><span class="lang-zh">查看级联 PCM 热缓冲方案</span><span class="lang-en">Explore the cascaded PCM concept</span></span></a>
-					<a class="page-hub-card" href="#validation"><small>03 / EVIDENCE</small><strong><span class="lang-zh">验证计划</span><span class="lang-en">Validation</span></strong><span><span class="lang-zh">了解关键指标与下一步测试</span><span class="lang-en">Review measures and test gates</span></span></a>
-					<a class="page-hub-card" href="#model"><small>04 / MARKET</small><strong><span class="lang-zh">商业模式</span><span class="lang-en">Business model</span></strong><span><span class="lang-zh">客户、渠道与收入假设</span><span class="lang-en">Customers, channels, and revenue</span></span></a>
+					<a class="page-hub-card" href="#topology"><small>02 / TOPOLOGY</small><strong><span class="lang-zh">系统拓扑</span><span class="lang-en">Cooling loop</span></strong><span><span class="lang-zh">从芯片冷板到室外散热</span><span class="lang-en">From cold plate to heat rejection</span></span></a>
+					<a class="page-hub-card" href="#how"><small>03 / SYSTEM</small><strong><span class="lang-zh">工作原理</span><span class="lang-en">How it works</span></strong><span><span class="lang-zh">查看级联 PCM 热缓冲方案</span><span class="lang-en">Explore the cascaded PCM concept</span></span></a>
+					<a class="page-hub-card" href="#buffer-estimate"><small>04 / THERMAL MASS</small><strong><span class="lang-zh">缓冲时间估算</span><span class="lang-en">Buffer estimate</span></strong><span><span class="lang-zh">看液体热容量能争取多少时间</span><span class="lang-en">See what fluid volume can buy</span></span></a>
+					<a class="page-hub-card" href="#operations"><small>05 / OPERATIONS</small><strong><span class="lang-zh">控制与运维</span><span class="lang-en">Controls and operations</span></strong><span><span class="lang-zh">负载、流量、温差与冗余</span><span class="lang-en">Load, flow, temperature, redundancy</span></span></a>
+					<a class="page-hub-card" href="#validation"><small>06 / EVIDENCE</small><strong><span class="lang-zh">验证计划</span><span class="lang-en">Validation</span></strong><span><span class="lang-zh">了解关键指标与下一步测试</span><span class="lang-en">Review measures and test gates</span></span></a>
+					<a class="page-hub-card" href="#model"><small>07 / MARKET</small><strong><span class="lang-zh">商业模式</span><span class="lang-en">Business model</span></strong><span><span class="lang-zh">客户、渠道与收入假设</span><span class="lang-en">Customers, channels, and revenue</span></span></a>
+					<a class="page-hub-card" href="#integration"><small>08 / INTEGRATION</small><strong><span class="lang-zh">集成边界</span><span class="lang-en">Integration checks</span></strong><span><span class="lang-zh">明确它能做什么、不能替代什么</span><span class="lang-en">Define fit and limits</span></span></a>
 				</div>
 			</div>
 		</section>
@@ -461,10 +493,28 @@
 			</div>
 		</section>
 
+		<section class="content-section reference-section" id="topology">
+			<div class="wrap">
+				<div class="reference-heading reveal">
+					<div class="eyebrow"><span class="lang-en">SYSTEM ARCHITECTURE</span><span class="lang-zh">系统架构</span></div>
+					<h2><span class="lang-en">A rack is one link in a longer cooling loop.</span><span class="lang-zh">机柜只是冷却链路中的一环。</span></h2>
+					<p><span class="lang-en">The white paper describes six connected levels. A rack-side buffer would sit inside this system; its value depends on the sensors, hydraulic interfaces and controls around it.</span><span class="lang-zh">白皮书把液冷系统拆成六个相互连接的层级。机柜侧缓冲器只是其中一部分，实际作用取决于周边传感器、水力接口和控制策略。</span></p>
+				</div>
+				<div class="system-map reveal">
+					<article class="system-node"><small>01 / IT</small><h3><span class="lang-en">Server cold plates</span><span class="lang-zh">服务器冷板</span></h3><p><span class="lang-en">Heat leaves the processor through the cold plate; quick-disconnects and leak detection matter at the service boundary.</span><span class="lang-zh">热量从处理器进入冷板；快接接头和漏液检测关系到服务器维护边界。</span></p></article>
+					<article class="system-node"><small>02 / RACK</small><h3><span class="lang-en">Rack manifold</span><span class="lang-zh">机柜分配歧管</span></h3><p><span class="lang-en">Supply and return branches distribute flow to servers. Temperature, pressure and flow need to be observable.</span><span class="lang-zh">供回液支路把流量分配到服务器，温度、压力和流量需要可监测。</span></p></article>
+					<article class="system-node"><small>03 / ROW</small><h3><span class="lang-en">Row and zone network</span><span class="lang-zh">列间与区域管网</span></h3><p><span class="lang-en">Balancing, isolation and dual-feed options shape pressure stability and live maintenance.</span><span class="lang-zh">平衡阀、隔离阀和双路供液设计影响压力稳定及在线维护能力。</span></p></article>
+					<article class="system-node"><small>04 / FACILITY</small><h3><span class="lang-en">Building headers</span><span class="lang-zh">楼宇供回液总管</span></h3><p><span class="lang-en">Central measurements and water-quality management connect the white space to facility operation.</span><span class="lang-zh">集中测量和水质管理把机房末端与设施运维连接起来。</span></p></article>
+					<article class="system-node"><small>05 / CDU</small><h3><span class="lang-en">Coolant distribution</span><span class="lang-zh">冷却液分配单元</span></h3><p><span class="lang-en">The CDU separates primary and secondary circuits, transfers heat and coordinates pumps and valves.</span><span class="lang-zh">CDU 隔离一次侧与二次侧回路、传递热量，并协调水泵和阀门。</span></p></article>
+					<article class="system-node"><small>06 / HEAT REJECTION</small><h3><span class="lang-en">Chillers and dry coolers</span><span class="lang-zh">冷水机组与干冷器</span></h3><p><span class="lang-en">The final stage rejects heat outdoors. A local buffer does not remove this continuous capacity requirement.</span><span class="lang-zh">末端设备把热量排向室外。局部缓冲并不能取消持续散热能力的要求。</span></p></article>
+				</div>
+			</div>
+		</section>
+
 		<section class="content-section solution" id="how">
 			<div class="wrap">
 				<div class="solution-head reveal">
-					<div class="section-heading"><div class="eyebrow" data-i18n="howEyebrow">02 / How it works</div><h2 data-i18n="howTitle">Store heat locally.<br>Release it more gradually.</h2><p data-i18n="howCopy">A modular thermal buffer combines cascaded phase-change materials, conductive fins, low-resistance parallel flow paths, and feed-forward control.</p></div>
+					<div class="section-heading"><div class="eyebrow" data-i18n="howEyebrow">03 / How it works</div><h2 data-i18n="howTitle">Store heat locally.<br>Release it more gradually.</h2><p data-i18n="howCopy">A modular thermal buffer combines cascaded phase-change materials, conductive fins, low-resistance parallel flow paths, and feed-forward control.</p></div>
 					<p class="flow-note">A thermal buffer complements the cooling loop. It is not a chiller replacement or an electrical energy store.</p>
 				</div>
 				<div class="steps reveal">
@@ -501,9 +551,48 @@
 			</div>
 		</section>
 
+		<section class="content-section reference-section" id="buffer-estimate">
+			<div class="wrap buffer-layout">
+				<div class="reference-heading reveal">
+					<div class="eyebrow"><span class="lang-en">TRANSIENT LOADS</span><span class="lang-zh">瞬态负载</span></div>
+					<h2><span class="lang-en">Thermal mass buys time. It does not create cooling capacity.</span><span class="lang-zh">液体热容量能争取时间，但不会增加持续散热能力。</span></h2>
+					<p><span class="lang-en">A first-order estimate relates the uncovered heat spike to the effective fluid volume and allowable temperature rise.</span><span class="lang-zh">一阶估算把尚未被主动冷却带走的峰值热量，与有效液体体积及允许温升联系起来。</span></p>
+					<div class="buffer-equation">t = ρ V c<sub>p</sub> ΔT / ΔP</div>
+					<p class="buffer-equation-note"><span class="lang-en">ρV is fluid mass; c<sub>p</sub> is specific heat; ΔT is the permitted rise; ΔP is the temporary heat load not yet removed by active cooling.</span><span class="lang-zh">ρV 为液体质量；c<sub>p</sub> 为比热容；ΔT 为允许温升；ΔP 为主动冷却尚未带走的瞬时热负载。</span></p>
+				</div>
+				<div class="reveal">
+					<table class="buffer-table">
+						<thead><tr><th><span class="lang-en">Illustrative case</span><span class="lang-zh">示例条件</span></th><th><span class="lang-en">Uncovered load</span><span class="lang-zh">未覆盖负载</span></th><th><span class="lang-en">Estimated bridge</span><span class="lang-zh">理论缓冲时间</span></th></tr></thead>
+						<tbody>
+							<tr><td>500 L · ΔT 10 K</td><td>500 kW</td><td>≈ 38 s</td></tr>
+							<tr><td>500 L · ΔT 10 K</td><td>2 MW</td><td>≈ 10 s</td></tr>
+							<tr><td>300 L · ΔT 10 K</td><td>500 kW</td><td>≈ 23 s</td></tr>
+							<tr><td>300 L · ΔT 10 K</td><td>2 MW</td><td>≈ 6 s</td></tr>
+						</tbody>
+					</table>
+					<p class="source-note"><span class="lang-en">Reference assumptions: water-glycol mixture at about 3.8 kJ/(kg·K), with density treated as approximately 1 kg/L. These are theoretical examples from the cited white paper, not ThermalPulse-X test data. Actual bridge time depends on the circuit, load profile, setpoint limits and CDU response.</span><span class="lang-zh">参考假设：水乙二醇混合液比热容约 3.8 kJ/(kg·K)，密度近似按 1 kg/L 估算。这些是所引白皮书中的理论示例，不是 ThermalPulse-X 测试数据。实际缓冲时间还取决于回路、负载曲线、温度限值和 CDU 响应。</span></p>
+				</div>
+			</div>
+		</section>
+
+		<section class="content-section reference-section" id="operations">
+			<div class="wrap">
+				<div class="reference-heading reveal">
+					<div class="eyebrow"><span class="lang-en">CONTROL AND OPERATIONS</span><span class="lang-zh">控制与运维</span></div>
+					<h2><span class="lang-en">The response has to be coordinated across the loop.</span><span class="lang-zh">响应需要在整条回路中协同。</span></h2>
+					<p><span class="lang-en">A buffer can only be evaluated alongside the measurements and operating rules that detect a load step, move coolant and restore the stored thermal capacity.</span><span class="lang-zh">评估缓冲器时，也要同时看负载如何被识别、冷却液如何被调度，以及热容量如何在峰值后恢复。</span></p>
+				</div>
+				<div class="control-grid reveal">
+					<article class="control-item"><h3><span class="lang-en">Measure the event</span><span class="lang-zh">先看见负载变化</span></h3><p><span class="lang-en">Time-align IT power with supply/return temperature, flow and differential pressure. Average values alone can hide a short peak.</span><span class="lang-zh">把 IT 功率与供回液温度、流量、压差按时间对齐。只看平均值可能会漏掉短时峰值。</span></p></article>
+					<article class="control-item"><h3><span class="lang-en">Coordinate pumps and valves</span><span class="lang-zh">协调水泵和阀门</span></h3><p><span class="lang-en">Control priorities vary by workload: pressure stability, flow tracking or temperature efficiency. Setpoints and response limits must match the installed CDU and server requirements.</span><span class="lang-zh">不同负载下的控制重点不同，可能是压差稳定、流量跟随或温差效率。设定值和响应边界必须符合现场 CDU 与服务器要求。</span></p></article>
+					<article class="control-item"><h3><span class="lang-en">Keep service margin</span><span class="lang-zh">保留维护与故障余量</span></h3><p><span class="lang-en">N+1 equipment planning, isolation points and fluid-condition monitoring address failure and maintenance cases that a thermal buffer cannot cover.</span><span class="lang-zh">N+1 设备冗余、隔离点和冷却液状态监测，用于处理热缓冲器无法覆盖的故障与维护场景。</span></p></article>
+				</div>
+			</div>
+		</section>
+
 		<section class="content-section">
 			<div class="wrap difference-grid reveal">
-				<div class="section-heading"><div class="eyebrow">03 / Why this approach</div><h2>Thermal storage for a thermal transient.</h2><p>Existing tools solve adjacent problems. ThermalPulse-X focuses on short-duration heat peaks at rack level, with the goal of reducing the need to size every part of the cooling plant around the peak.</p></div>
+				<div class="section-heading"><div class="eyebrow"><span class="lang-en">DESIGN TRADE-OFFS</span><span class="lang-zh">设计取舍</span></div><h2><span class="lang-en">A local buffer addresses a local time gap.</span><span class="lang-zh">机柜侧缓冲针对的是局部响应时间差。</span></h2><p><span class="lang-en">It is one possible layer alongside CDU control, facility-side storage and electrical storage. The right comparison depends on the load profile, available volume and system response.</span><span class="lang-zh">它可以与 CDU 控制、设施侧蓄冷和电力储能并列评估。具体方案取决于负载曲线、可用容积和系统响应速度。</span></p></div>
 				<div class="value-card">
 					<p class="big-line">“Build for the average.<br>Buffer the burst.”</p>
 					<table class="compare" aria-label="Concept comparison with existing alternatives">
@@ -522,7 +611,7 @@
 
 		<section class="content-section" id="validation">
 			<div class="wrap metrics-grid reveal">
-				<div class="section-heading"><div class="eyebrow" data-i18n="validationEyebrow">04 / Prove what matters</div><h2 data-i18n="validationTitle">Measure first.<br>Make claims later.</h2><p data-i18n="validationCopy">The project is at concept and model-validation stage. We will replace assumptions with bench data and customer evidence before claiming savings or performance.</p></div>
+				<div class="section-heading"><div class="eyebrow" data-i18n="validationEyebrow">06 / Validation</div><h2 data-i18n="validationTitle">Measure first.<br>Then set limits.</h2><p data-i18n="validationCopy">The project is at concept stage. Bench data and site requirements must come before any performance, savings or payback claim.</p></div>
 				<div>
 					<div class="metric-list">
 						<div class="metric"><b>°C</b><span>Peak return-liquid temperature suppression</span></div>
@@ -545,9 +634,9 @@
 
 		<section class="content-section market-section" id="model">
 			<div class="wrap reveal">
-				<div class="section-heading"><div class="eyebrow" data-i18n="modelEyebrow">05 / Who it serves</div><h2 data-i18n="modelTitle">Designed for constrained cooling capacity.</h2><p data-i18n="modelCopy">Our first conversations are with operators who feel the cost of bursty AI workloads and cannot easily add power or cooling infrastructure.</p></div>
+				<div class="section-heading"><div class="eyebrow" data-i18n="modelEyebrow">07 / Candidate sites</div><h2 data-i18n="modelTitle">Start where cooling response is constrained.</h2><p data-i18n="modelCopy">The first question is whether a site has fast load changes and limited room to expand cooling. Suitability has to be checked against measured load, pipework and CDU data.</p></div>
 				<div class="market-grid">
-					<article class="market-card"><div class="eyebrow">Primary segment</div><h3>AI cluster operators</h3><p>High-density racks running inference or bursty, multi-tenant workloads—especially where fast load changes stress cooling response.</p><small>Potential fit: clusters above 30 kW per rack; site profile must be confirmed.</small></article>
+					<article class="market-card"><div class="eyebrow">Primary segment</div><h3>AI cluster operators</h3><p>High-density racks running inference or bursty, multi-tenant workloads—especially where fast load changes stress cooling response.</p><small>Candidate sites need measured rack-load profiles and a facilities review.</small></article>
 					<article class="market-card"><div class="eyebrow">Early adopters</div><h3>Capacity-constrained sites</h3><p>AI-compute parks, university lab clusters, and brownfield halls facing limits on grid connections, cooling capacity, or expansion space.</p><small>Start with interviews and a monitored retrofit pilot.</small></article>
 					<article class="market-card"><div class="eyebrow">Route to market</div><h3>Cooling integrators</h3><p>Liquid-cooling integrators and CDU vendors can support installation, commissioning, and integration into existing rack environments.</p><small>Possible formats: rear-door or in-row modules.</small></article>
 				</div>
@@ -558,9 +647,25 @@
 			</div>
 		</section>
 
+		<section class="content-section reference-section" id="integration">
+			<div class="wrap">
+				<div class="reference-heading reveal">
+					<div class="eyebrow"><span class="lang-en">INTEGRATION CHECKS</span><span class="lang-zh">集成边界</span></div>
+					<h2><span class="lang-en">A rack module still has to fit the facility.</span><span class="lang-zh">机柜模块仍需适配整座机房。</span></h2>
+					<p><span class="lang-en">The white paper's greenfield and retrofit guidance points to practical constraints that need to be checked before a rack-level concept becomes a system design.</span><span class="lang-zh">白皮书对新建机房和既有机房改造的讨论，提醒我们在把机柜级概念变成系统设计前，必须先核对这些现场条件。</span></p>
+				</div>
+				<div class="boundary-grid reveal">
+					<article class="boundary-item"><h3><span class="lang-en">Hydraulic fit</span><span class="lang-zh">水力条件</span></h3><p><span class="lang-en">Check available pressure, flow, pipe capacity and the added pressure drop. Separate primary and secondary circuits where the site architecture requires it.</span><span class="lang-zh">检查可用压差、流量、管路余量和新增压降；按机房架构要求保持一次侧与二次侧回路隔离。</span></p></article>
+					<article class="boundary-item"><h3><span class="lang-en">Temperature and materials</span><span class="lang-zh">温度与材料</span></h3><p><span class="lang-en">Confirm server inlet limits, coolant chemistry, seals and material compatibility before changing the operating temperature window.</span><span class="lang-zh">调整运行温度范围前，确认服务器进液限值、冷却液化学性质、密封件和材料兼容性。</span></p></article>
+					<article class="boundary-item"><h3><span class="lang-en">Space and maintenance</span><span class="lang-zh">空间与维护</span></h3><p><span class="lang-en">Account for rack service access, isolation, leak containment, filtration and a path to remove or bypass the module.</span><span class="lang-zh">预留机柜维护通道，并考虑隔离、漏液收集、过滤以及模块拆除或旁通方案。</span></p></article>
+				</div>
+				<p class="reference-citation"><span class="lang-en">Reference: STULZ GmbH, <em>End-to-End Cooling</em>, sections on liquid-cooling topology, transient loads and control architecture (V1.1, 09/2026). This project summarizes the planning principles in its own words; STULZ does not endorse ThermalPulse-X. Numerical examples above are attributed to the white paper and are not prototype results.</span><span class="lang-zh">参考资料：STULZ GmbH，《End-to-End Cooling》，液冷拓扑、瞬态负载与控制架构章节（V1.1，09/2026）。本项目以自己的表述归纳规划原则；STULZ 不代表或背书 ThermalPulse-X。上方数值示例归属于该白皮书，并非原型测试结果。</span></p>
+			</div>
+		</section>
+
 		<section class="closing">
 			<div class="wrap closing-card reveal">
-				<div class="closing-copy"><div class="eyebrow" data-i18n="closingEyebrow">Cleaner computing. Brighter tomorrow.</div><h2 data-i18n="closingTitle">Let’s make AI cooling more responsive.</h2><p data-i18n="closingCopy">We’re looking for data-center operators and liquid-cooling partners to help shape a rigorous first pilot.</p></div>
+				<div class="closing-copy"><div class="eyebrow" data-i18n="closingEyebrow">Concept stage · Bench validation is next</div><h2 data-i18n="closingTitle">Define the limits before making claims.</h2><p data-i18n="closingCopy">We are looking for data-center operations and liquid-cooling engineering teams to help specify a repeatable load pulse, measurement plan and safety checks.</p></div>
 				<a class="button" href="#validation"><span data-i18n="closingButton">View the validation plan</span> <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5"/></svg></a>
 			</div>
 		</section>
@@ -571,34 +676,34 @@
 		const translations = {
 			zh: {
 				navChallenge: '项目挑战', navHow: '工作原理', navValidation: '验证计划', navModel: '商业模式', navExplore: '探索项目方案',
-				heroTitle: '面向 AI 算力机柜的<br><span>热能飞轮</span>', heroSubtitle: '按平均负载设计冷却，在机柜侧吸收峰值。', heroHow: '了解工作原理', heroValidation: '查看验证计划',
-				heroCopy: 'AI 工作负载可在数秒内骤增。ThermalPulse-X 是一种机柜级热缓冲概念，旨在平滑这些热峰值，避免问题先扩散到冷却系统。', conceptNote: '概念阶段项目。当前未声称经过验证的原型或现场性能结果；测试将作为下一阶段内容。',
+				heroTitle: '面向 AI 算力机柜的<br><span>热能缓冲</span>', heroSubtitle: '面向液冷机柜短时热峰值的 PCM 缓冲概念。', heroHow: '了解工作原理', heroValidation: '查看验证计划',
+				heroCopy: 'ThermalPulse-X 探索用分级相变材料缓冲液冷 AI 机柜的短时热负载。性能、压降和峰值后的恢复时间都还需要测试。', conceptNote: '概念阶段项目。尚无经过验证的原型、现场性能或节能数据。',
 				challengeEyebrow: '01 / 项目挑战', challengeTitle: '算力变化快于冷却系统响应。', challengeCopy: 'AI 机柜可在数秒内从低负载升至高负载，而设施冷却系统的响应更慢。按短暂峰值建设可能造成基础设施冗余；响应过晚则可能导致冷却液温度升高和 GPU 限频。',
-				howEyebrow: '02 / 工作原理', howTitle: '在机柜侧储存热量。<br>更平稳地释放热量。', howCopy: '模块化热缓冲系统整合级联相变材料、导热翅片、低阻并联流道和前馈控制。',
-				validationEyebrow: '04 / 验证关键指标', validationTitle: '先测量。<br>再做结论。', validationCopy: '项目目前处于概念与模型验证阶段。我们会用台架数据和客户反馈取代假设，再发布节能、性能或投资回报结论。',
-				modelEyebrow: '05 / 服务对象', modelTitle: '专为冷却容量受限场景而设计。', modelCopy: '我们的首批交流对象，是受突发 AI 工作负载影响、且难以快速扩容电力或冷却基础设施的运营方。',
+				howEyebrow: '03 / 工作原理', howTitle: '在机柜侧储存热量。<br>更平稳地释放热量。', howCopy: '模块化热缓冲系统整合级联相变材料、导热翅片、低阻并联流道和前馈控制。',
+				validationEyebrow: '06 / 验证关键指标', validationTitle: '先测量。<br>再做结论。', validationCopy: '项目目前处于概念阶段。任何性能、节能或回报结论，都应建立在台架数据和现场要求之上。',
+				modelEyebrow: '07 / 服务对象', modelTitle: '优先评估冷却响应受限的机房。', modelCopy: '首批需要了解的是负载变化快、冷却扩容困难的运营场景。是否适用，应由现场负载、管路和 CDU 数据判断。',
 				fieldEyebrow: '真实应用环境', fieldTitle: '面向真实数据中心机房设计。', fieldCopy: 'ThermalPulse-X 被设想为面向液冷 AI 基础设施的机柜级改造方案，帮助应对瞬时热峰值与较慢的设施冷却响应之间的错位。', fieldNote: '此处为应用环境参考照片。ThermalPulse-X 仍处于概念阶段，并非已安装产品。',
 				modelEyebrowSmall: '交互式概念模型', modelTitleSmall: 'ThermalPulse-X 模块内部结构', modelPeakButton: '热负载脉冲', modelBufferButton: '缓冲释放', modelPeakTitle: '捕捉短时热脉冲', modelPeakCopy: '热回路将快速负载变化依次导入高温平台和低温平台 PCM。该图用于解释概念，并非经过验证的工程剖面。', modelBufferTitle: '分阶段、平稳释放热量', modelBufferCopy: '两级 PCM 设计用于在不同温度区间缓冲热量，再按待验证的控制策略逐步释放。实际性能仍需通过台架实验确认。',
-				closingEyebrow: '更低碳的算力，更光明的未来。', closingTitle: '让 AI 冷却更及时、更灵活。', closingCopy: '我们正在寻找数据中心运营方与液冷合作伙伴，共同推动第一轮严格验证试点。', closingButton: '查看验证计划'
+				closingEyebrow: '概念阶段 · 下一步是台架验证', closingTitle: '先把边界测清楚。', closingCopy: '我们希望与数据中心运维和液冷工程团队一起定义可复现的负载脉冲、测量方案与安全检查。', closingButton: '查看验证计划'
 			},
 			en: {
 				navChallenge: 'The challenge', navHow: 'How it works', navValidation: 'Validation', navModel: 'Business model', navExplore: 'Explore the concept',
-				heroTitle: 'A thermal<br><span>flywheel</span><br>for AI racks.', heroSubtitle: 'Build cooling for average load. Absorb peaks at the rack.', heroHow: 'See how it works', heroValidation: 'Our validation plan',
-				heroCopy: 'AI workloads can surge in seconds. ThermalPulse-X is a rack-level buffer concept designed to smooth those heat spikes—before they become a cooling-plant problem.', conceptNote: 'Concept-stage project. No validated prototype or field-performance results are claimed; testing is part of the next phase.',
+				heroTitle: 'A rack-side<br><span>thermal buffer</span><br>for AI cooling.', heroSubtitle: 'A PCM concept for short heat spikes in liquid-cooled racks.', heroHow: 'See how it works', heroValidation: 'View the validation plan',
+				heroCopy: 'ThermalPulse-X explores staged phase-change materials for short heat loads in liquid-cooled AI racks. Performance, pressure drop and recovery time still need to be tested.', conceptNote: 'Concept stage. No validated prototype, field-performance or energy-savings data is available.',
 				challengeEyebrow: '01 / The challenge', challengeTitle: 'Compute changes faster than cooling can respond.', challengeCopy: 'AI racks can move from idle to high load in seconds, while facility cooling systems respond more slowly. Designing for brief peaks can mean oversized infrastructure; reacting too late can mean hotter coolant and GPU throttling.',
-				howEyebrow: '02 / How it works', howTitle: 'Store heat locally.<br>Release it more gradually.', howCopy: 'A modular thermal buffer combines cascaded phase-change materials, conductive fins, low-resistance parallel flow paths, and feed-forward control.',
-				validationEyebrow: '04 / Prove what matters', validationTitle: 'Measure first.<br>Make claims later.', validationCopy: 'The project is at concept and model-validation stage. We will replace assumptions with bench data and customer evidence before claiming savings or performance.',
-				modelEyebrow: '05 / Who it serves', modelTitle: 'Designed for constrained cooling capacity.', modelCopy: 'Our first conversations are with operators who feel the cost of bursty AI workloads and cannot easily add power or cooling infrastructure.',
+				howEyebrow: '03 / How it works', howTitle: 'Store heat locally.<br>Release it more gradually.', howCopy: 'A modular thermal buffer combines cascaded phase-change materials, conductive fins, low-resistance parallel flow paths, and feed-forward control.',
+				validationEyebrow: '06 / Validation', validationTitle: 'Measure first.<br>Then set limits.', validationCopy: 'The project is at concept stage. Bench data and site requirements must come before any performance, savings or payback claim.',
+				modelEyebrow: '07 / Candidate sites', modelTitle: 'Start where cooling response is constrained.', modelCopy: 'The first question is whether a site has fast load changes and limited room to expand cooling. Suitability has to be checked against measured load, pipework and CDU data.',
 				fieldEyebrow: 'A real-world environment', fieldTitle: 'Designed for the data-center aisle.', fieldCopy: 'ThermalPulse-X is conceived as a rack-level retrofit concept for liquid-cooled AI infrastructure, where short thermal peaks can challenge a slower facility loop.', fieldNote: 'Environment reference photo. ThermalPulse-X itself remains a concept-stage design, not an installed product.',
 				modelEyebrowSmall: 'Interactive concept model', modelTitleSmall: 'Inside the ThermalPulse-X module', modelPeakButton: 'Heat spike', modelBufferButton: 'Buffered release', modelPeakTitle: 'Catch the short heat pulse', modelPeakCopy: 'The hot loop routes a fast load step through the higher-temperature PCM stage, then the lower-temperature stage. The drawing is an explanatory concept, not a validated engineering cross-section.', modelBufferTitle: 'Release heat in stages', modelBufferCopy: 'The two PCM stages are designed to buffer heat across different temperature bands, then release it gradually under a control strategy still to be tested. Performance requires bench validation.',
-				closingEyebrow: 'Cleaner computing. Brighter tomorrow.', closingTitle: 'Let’s make AI cooling more responsive.', closingCopy: 'We’re looking for data-center operators and liquid-cooling partners to help shape a rigorous first pilot.', closingButton: 'View the validation plan'
+				closingEyebrow: 'Concept stage · Bench validation is next', closingTitle: 'Define the limits before making claims.', closingCopy: 'We are looking for data-center operations and liquid-cooling engineering teams to help specify a repeatable load pulse, measurement plan and safety checks.', closingButton: 'Review the validation plan'
 			}
 		};
 
 		const languageButtons = document.querySelectorAll('[data-lang]');
 
 		function setLanguage(language) {
-			const safeLanguage = translations[language] ? language : 'zh';
+			const safeLanguage = translations[language] ? language : 'en';
 			document.documentElement.lang = safeLanguage === 'zh' ? 'zh-CN' : 'en';
 			document.body.dataset.lang = safeLanguage;
 			document.querySelectorAll('[data-i18n]').forEach((element) => {
@@ -610,7 +715,7 @@
 				button.classList.toggle('active', active);
 				button.setAttribute('aria-pressed', String(active));
 			});
-			try { localStorage.setItem('thermalpulse-language', safeLanguage); } catch (error) {}
+			try { localStorage.setItem('thermalpulse-language-v2', safeLanguage); } catch (error) {}
 		}
 
 		languageButtons.forEach((button) => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
@@ -625,8 +730,8 @@
 			modelStage.querySelector('.model-copy h4').textContent = translations[language][isPeak ? 'modelPeakTitle' : 'modelBufferTitle'];
 			modelStage.querySelector('.model-copy p').textContent = translations[language][isPeak ? 'modelPeakCopy' : 'modelBufferCopy'];
 		}));
-		let savedLanguage = 'zh';
-		try { savedLanguage = localStorage.getItem('thermalpulse-language') || 'zh'; } catch (error) {}
+		let savedLanguage = 'en';
+		try { savedLanguage = localStorage.getItem('thermalpulse-language-v2') || 'en'; } catch (error) {}
 		setLanguage(savedLanguage);
 
 		const menuButton = document.querySelector('.menu-toggle');
