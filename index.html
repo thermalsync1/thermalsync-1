@@ -1,16 +1,211 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="theme-color" content="#071426">
-	<meta name="description" content="ThermalPulse-X — A thermal flywheel for AI racks">
-	<meta http-equiv="refresh" content="0; url=thermal.html">
-	<link rel="canonical" href="thermal.html">
-	<title>ThermalPulse-X</title>
-</head>
-<body>
-	<p>正在打开 ThermalPulse-X… <a href="thermal.html">点击继续</a></p>
-	<script>location.replace('thermal.html' + location.search + location.hash);</script>
-</body>
-</html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ThermalPulse-X | Thermal storage for AI racks</title>
+<meta name="description" content="Explore a student-designed, dual-stage phase-change heat buffer for liquid-cooled AI racks. A Conrad Challenge innovation project.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Helvetica Neue",Arial,"PingFang SC",sans-serif;color:#102846;background:white;--blue:#0663e8;--dim:#485e76;--line:#d6e2f0;--pale:#eff7ff}body:has(dialog[open]){overflow:hidden}button,input,select,textarea{font:inherit;color:inherit}button,a{cursor:pointer;transition:color .2s,background .2s,transform .2s}button{border:none;background:none;padding:0}a{color:inherit;text-decoration:none}button:hover,a:hover{color:var(--blue)}:focus-visible{outline:3px solid #2783ff;outline-offset:4px}svg{width:20px;height:20px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}h1,h2,h3,p{margin:0}p{font-size:17px;line-height:1.67;color:var(--dim)}.wrap{width:min(87%,1344px);margin:auto}.flex,nav,.logo,.tools,.btn,.actions,.link,.eyebrow,.stat,.foot{display:flex;align-items:center}.flex,.foot{justify-content:space-between}
+header{height:82px;position:sticky;top:0;background:rgba(252,254,255,.91);backdrop-filter:blur(18px);z-index:9;border-bottom:1px solid #dce8f3}header>.wrap{height:100%}.logo{gap:10px;font-size:23px;font-weight:720;letter-spacing:-1.1px;color:#0e2749;white-space:nowrap}.logo svg{width:41px;height:41px;stroke:none}nav{height:100%;gap:clamp(22px,3vw,46px)}nav a{font-size:15px;font-weight:500;position:relative;display:flex;align-items:center;height:100%}nav a.active{color:var(--blue)}nav a.active:after{position:absolute;content:"";height:2px;bottom:17px;left:0;right:0;background:var(--blue)}.tools{gap:24px}.lang{font-size:14px;display:flex;align-items:center;gap:7px}.lang svg{height:18px}.btn{display:inline-flex;gap:16px;border:1px solid transparent;border-radius:10px;background:var(--blue);padding:0 23px;height:54px;font-size:16px;font-weight:550;justify-content:center;color:white;white-space:nowrap;box-shadow:0 6px 17px #0065dc1d}.btn:hover{background:#034db9;color:white;transform:translateY(-2px)}.small{height:43px;padding:0 19px;font-size:15px;gap:10px}.ghost{background:#ffffff80;color:#16345a;border-color:#bed1e6;box-shadow:none;gap:10px}.ghost:hover{color:var(--blue);background:white}.menu{display:none}.hero{overflow:hidden;isolation:isolate;position:relative;background:radial-gradient(ellipse at 77% 56%,#dceeff55,transparent 45%),linear-gradient(113deg,#fafcff 2%,#eff7ff 54%,#d9eaff 100%);padding-bottom:clamp(32px,5vh,68px)}
+.waves{position:absolute;inset:0;width:100%;height:100%;z-index:-3;stroke:none;pointer-events:none}.stage{position:relative;display:flex;align-items:center;min-height:clamp(553px,calc(100svh - 292px),805px);padding:68px 0 72px}.copy{z-index:1;pointer-events:none}.copy>*{pointer-events:auto}.eyebrow{font-size:12px;line-height:1.55;font-weight:650;color:#055ed6;gap:12px;letter-spacing:1.9px;text-transform:uppercase}.eyebrow:before{content:"";height:2px;width:32px;background:#1476f9}.copy h1{margin:24px 0 23px;font-size:clamp(58px,5.55vw,88px);line-height:1.045;letter-spacing:-.061em;font-weight:650;color:#0a2143}em{color:var(--blue);font-style:normal}.copy p{text-wrap:pretty;max-width:min(42vw,540px);font-size:clamp(17px,1.37vw,21px);line-height:1.6}.actions{gap:14px;flex-wrap:wrap;margin-top:33px}
+.product{position:absolute;width:61%;right:-5.5%;top:49%;transform:translateY(-50%);aspect-ratio:4/3;mix-blend-mode:multiply;pointer-events:none}.product video{display:block;width:100%;mix-blend-mode:multiply}.product:before{content:'';position:absolute;left:14%;bottom:10%;height:31%;width:79%;background:radial-gradient(ellipse,#25569180 0%,#4d86bf38 44%,transparent 72%);filter:blur(16px);transform:rotate(-17deg);z-index:-1}.motion{position:absolute;right:0;bottom:34px;border:1px solid #b3cee6;background:#ffffff85;width:41px;height:41px;border-radius:50%;display:grid;place-items:center;color:#16548d;z-index:2}.motion:hover{background:white}.metrics{position:relative;border-radius:22px;display:grid;grid-template-columns:repeat(4,1fr);background:#ffffffc9;backdrop-filter:blur(14px);box-shadow:0 12px 44px #1b538710;border:1px solid #ffffff;padding:32px 0}.stat{justify-content:center;gap:clamp(12px,1.55vw,25px)}.stat+.stat{border-left:1px solid #d6e4f3}.stat svg{color:#096df6;width:40px;height:40px;stroke-width:1.45}.stat strong{display:block;font-size:clamp(30px,2.75vw,43px);letter-spacing:-.05em;font-weight:600}.stat strong span{font-size:.64em;letter-spacing:-.02em}.stat small{font-size:14px;display:block;margin-top:6px;color:var(--dim)}.note{font-size:13px;margin-top:14px;color:#526c85}
+.block{padding:clamp(56px,7vw,112px) 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}h2,.title{font-size:clamp(37px,3.65vw,62px);line-height:1.12;letter-spacing:-.048em;margin:17px 0 23px;font-weight:600}h3{font-size:23px;line-height:1.3;letter-spacing:-.025em;margin-bottom:12px}.link{gap:10px;font-weight:550;color:var(--blue);margin-top:26px;width:fit-content}.link:hover{color:#032f82}.visual{width:100%;display:block;border-radius:18px;background:#dceaf4;aspect-ratio:16/9;object-fit:cover}.pale{background:linear-gradient(120deg,#f6faff,#e7f3ff)}.intro{padding:72px 0 62px}.intro p{max-width:755px;font-size:19px}.title{font-size:clamp(47px,5.2vw,84px)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}.cards img{margin-bottom:24px}.cards p{font-size:16px}.steps{display:grid;grid-template-columns:36% 59%;gap:5%;align-items:center}.step{scroll-margin-top:85px;padding:20px 15px 20px 25px;text-align:left;width:100%;border-left:3px solid var(--line);display:block;font-size:20px;font-weight:600}.step.active{border-color:var(--blue);background:#f3f8ff;color:var(--blue)}.step span{font-size:14px;margin-right:14px;color:#6186ab}.step p{font-size:16px;margin:10px 0 0;font-weight:400}.step:not(.active) p{display:none}.row{display:grid;grid-template-columns:1fr 1.3fr;align-items:start;border-top:1px solid var(--line);padding:29px 0;gap:30px}.row:last-child{border-bottom:1px solid var(--line)}.row h3{margin:0}.ref{font-size:14px;border-left:3px solid var(--blue);padding:10px 18px;margin-top:26px}.banner{padding:57px 0;gap:25px;flex-wrap:wrap}.banner h2{margin:0;font-size:clamp(30px,3vw,46px)}footer{border-top:1px solid var(--line)}.foot{padding:34px 0;gap:22px;flex-wrap:wrap}.foot small{color:var(--dim)}.foot .logo{font-size:19px}.foot .logo svg{width:31px}
+.contact{align-items:start;min-height:72vh}.email{font-size:clamp(20px,2vw,30px);letter-spacing:-.02em;overflow-wrap:anywhere}form{background:white;border-radius:22px;box-shadow:0 15px 60px #1157910c;padding:clamp(24px,3.3vw,52px)}label{display:block;color:#234262;font-size:15px;font-weight:550;margin-bottom:20px}input,textarea,select{background:#fbfdff;border-radius:9px;border:1px solid #cdddeb;padding:13px 15px;font-size:16px;display:block;width:100%;margin-top:8px;font-family:inherit;font-weight:400}textarea{resize:vertical}form .btn{width:100%}dialog{padding:0;border:0;width:min(1080px,94vw);background:#081827;border-radius:16px}dialog::backdrop{background:#02132bd6;backdrop-filter:blur(8px)}dialog video{display:block;width:100%;max-height:84vh}dialog button{position:absolute;top:10px;right:10px;color:white;background:#0e2848bd;z-index:3;border-radius:50%;width:42px;height:42px;font-size:26px}.reveal{animation:enter .55s ease-out}@keyframes enter{from{opacity:0;transform:translateY(9px)}}[lang=zh-CN] h1,[lang=zh-CN] h2{letter-spacing:-.035em;line-height:1.2}[lang=zh-CN] .copy h1{font-size:clamp(50px,4.9vw,78px)}[lang=zh-CN] p{line-height:1.83}
+@media(max-width:1080px){.wrap{width:91%}.tools{gap:16px}.copy h1{font-size:5.85vw}.stat small{font-size:13px}.stat svg{width:33px}.actions .btn{font-size:15px;padding:0 16px}.stage{min-height:530px}.logo{font-size:21px}.logo svg{width:35px}}
+@media(max-width:880px){header{height:70px}.menu{display:block}.menu svg{width:26px;height:26px}nav{position:absolute;display:none;left:0;top:100%;background:white;width:100%;height:auto;padding:18px 6%;box-shadow:0 18px 28px #154b881a}nav.show{display:block}nav a{height:50px}nav a.active:after{display:none}.stat{gap:10px}.stat svg{width:27px}.stat small{font-size:12px}.grid,.steps{gap:32px;grid-template-columns:1fr}.cards{gap:18px}.copy p{max-width:48vw}.copy h1{font-size:6vw}.actions{gap:10px}.actions .btn{padding:0 13px;gap:8px;height:47px}.product{right:-8%}.eyebrow{font-size:11px}}
+@media(max-width:740px){.wrap{width:89%}.tools>.btn{display:none}.stage{display:block;padding:48px 0 0;min-height:auto}.product{position:relative;top:auto;right:auto;transform:none;width:107%;margin:-1% -3.5% 0}.motion{bottom:15px;right:0;width:35px;height:35px}.copy p{max-width:100%;font-size:16px}.copy h1,[lang=zh-CN] .copy h1{font-size:clamp(38px,10.55vw,64px);margin:17px 0 16px}.actions{margin-top:23px}.actions .btn{font-size:14px;padding:0 14px}.metrics{grid-template-columns:1fr 1fr;gap:24px 0;padding:24px 0;border-radius:16px}.stat{justify-content:start;padding-left:12%;gap:12px}.stat strong{font-size:27px}.stat:nth-child(3){border:none}.stat svg{width:26px}.cards,.row{grid-template-columns:1fr;gap:24px}.row{gap:8px;padding:24px 0}.cards{gap:40px}.foot{flex-direction:column;align-items:start}.intro{padding:50px 0}.intro p{font-size:17px}.note{font-size:12px}.logo{font-size:19px;gap:6px}.logo svg{width:31px}.tools{gap:14px}.block{padding:48px 0}.waves{top:20%;height:66%}.lang{font-size:13px}.btn{height:48px}.eyebrow{letter-spacing:1.3px}.link{margin-top:20px}.contact{gap:34px}}
+@media(max-width:390px){.actions .btn{font-size:13px;padding:0 10px}.stat{padding-left:8%;gap:6px}.stat svg{width:22px}.tools{gap:10px}.lang svg{display:none}.stat small{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><style>
+.steps{scroll-margin-top:70px}.inquiry{background:radial-gradient(ellipse at 14% 60%,#d8ecff 0,transparent 52%),linear-gradient(125deg,#f9fcff,#ecf5ff);min-height:78vh}.contact{padding:clamp(42px,5.2vw,82px) 0;grid-template-columns:42% 52%;gap:6%}.direct{padding:19px 21px;background:#ffffffa8;border:1px solid white;border-radius:16px;margin:26px 0 16px}.direct .email{margin:0;font-size:clamp(17px,1.6vw,24px)}.iconBtn{padding:9px;background:#e0efff;color:#075eb8;border-radius:9px}.direct small,.tip,.count,.quiet{font-size:14px;color:var(--dim)}.direct small{display:block;margin-bottom:6px}.help details{border-bottom:1px solid #c3d9ed}.help summary{cursor:pointer;list-style:none;font-weight:550;padding:17px 0;display:flex;justify-content:space-between;gap:15px}.help summary::-webkit-details-marker{display:none}.help summary:after{content:'+';color:var(--blue)}.help details[open] summary:after{content:'−'}.help p{font-size:15px;padding-bottom:16px}.contact form{border:1px solid #dceafa;box-shadow:0 15px 46px #16467c0c;padding:clamp(24px,2.7vw,44px)}form h3{margin-bottom:22px;font-size:26px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{margin-bottom:17px}input,select,textarea{padding:12px}textarea{min-height:108px}.count{float:right}.tip{margin:-6px 0 16px;line-height:1.55}.secondary{display:flex;justify-content:center;gap:30px;margin-top:17px}.secondary button{font-size:14px;color:#075ec8;display:flex;gap:7px;align-items:center}.secondary svg{width:17px}.status:empty{display:none}.status{font-size:14px;color:#075aa4;margin-top:8px}.calc{margin-top:32px;padding:32px;background:#ffffffc9;border-radius:20px;display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}.calc output{font-size:30px;color:var(--blue);font-weight:600;display:block}.calc input{accent-color:var(--blue);padding:0;cursor:pointer}.calc label{margin-bottom:10px}.meter{height:10px;border-radius:16px;background:#d9e9fc;overflow:hidden;margin:16px 0}.meter div{height:100%;background:linear-gradient(90deg,#00bac6,#0968fb)}.calc button{font-size:14px;color:#0962c7}
+@media(max-width:880px){.contact,.calc{grid-template-columns:1fr;gap:24px}.contact article{padding:0}.help{margin-top:12px}.calc{padding:22px}}@media(max-width:560px){.pair{display:block}.secondary{gap:17px}.contact form{padding:21px}.direct{padding:16px}.contact .title{font-size:39px}.secondary button{font-size:13px}}
+</style><style>
+.story{scroll-margin-top:76px}.story h2{margin-bottom:34px}.story p+p{margin-top:16px}.story .grid,.story .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:5%}.story .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.story .cards article{display:flex;flex-direction:column}.story .cards .link{margin-top:auto;padding-top:22px}.story .lead{max-width:820px}.quick,.phasebar,.split{display:flex;align-items:center}.quick{border-bottom:1px solid var(--line);gap:36px;padding:24px 0}.quick button,.phasebar button{font-size:15px;font-weight:550}.power{margin-top:60px}.power>div:first-child,.outcome{padding:36px;border-radius:20px;background:#eff6ff}.split{margin:20px 0;border-radius:8px;overflow:hidden}.split b{text-align:center;color:white;background:#0760d4;line-height:46px;font-size:14px}.split b:nth-child(2){background:#057986}.split b:nth-child(3){background:#546aa3}.split b:last-child{background:#485575}.allocation{padding:8px 0;border-bottom:1px solid #d9e5f3;font-size:15px}.phasebar{gap:10px;margin:28px 0 32px;flex-wrap:wrap}.phasebar button{padding:12px 21px;border-radius:26px;background:white;border:1px solid #d1deed}.phasebar button[aria-pressed=true]{color:white;background:var(--blue)}.flow{margin-top:20px;font-weight:550;color:#0758bf;line-height:1.7}.story .ref a{color:#0758bf;text-decoration:underline}.outcome{margin:34px 0 68px}.story .visual{min-width:0}#phaseView h3{font-size:clamp(24px,2.1vw,34px)}
+@media(max-width:880px){.story .grid,.story .cards{grid-template-columns:minmax(0,1fr);gap:26px}.power>div:first-child,.outcome{padding:22px}.phasebar,.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick button{text-align:left;padding:8px 0}.phasebar button{padding:10px 3px;font-size:14px}.power{margin-top:36px}.story .ref{overflow-wrap:anywhere}.story h2{margin-bottom:22px}.story .cards{gap:42px}}
+</style></head>
+<body><header><div class="wrap flex" id="bar"></div></header><main id="page"></main><footer><div class="wrap foot" id="foot"></div></footer>
+<dialog id="film"><button aria-label="Close" onclick="this.parentElement.close()">×</button><video poster="media/view2.jpg" src="media/film.mp4" controls playsinline preload="none"></video></dialog>
+<script>
+const $=s=>document.querySelector(s),email='18981708814@163.com'
+let zh=location.hash.endsWith("/zh"),stage=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches
+const t=(a,b)=>zh?b:a
+const svg=(body,v=24)=>'<svg aria-hidden="true" viewBox="0 0 '+v+' '+v+'">'+body+'</svg>'
+const path=d=>svg('<path d="'+d+'"/>')
+const arrow=path('M4 12h16m-7-7 7 7-7 7'),up=path('M5 19 19 5M5 5h14v14'),play=svg('<circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="M10 7.5v9l7-4.5z"/>')
+const logo='<a class="logo" href="#overview">'+svg('<path fill="#0764ef" d="M2 10 20 1l18 9-18 9Z"/><path fill="#259eff" d="m2 15 18 9 18-9v6l-18 9L2 21Z"/><path fill="#0349c2" d="m2 25 18 9 18-9v6l-18 9L2 31Z"/>',40)+'ThermalPulse-X</a>'
+const icons=[path('M13 2 3 14h8l-1 8 11-13h-9z'),svg('<rect x="2" y="6" width="18" height="12" rx="2"/><path d="M22 10v4M6 10v4m4-4v4m4-4v4"/>'),path('M21 11a9 9 0 0 0-15-6L3 8m0-6v6h6m-6 5a9 9 0 0 0 15 6l3-3m0 6v-6h-6'),path('M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5')]
+const nav=()=>({overview:t('Overview','首页'),technology:t('Technology','技术原理'),research:t('Research','研发验证'),team:t('Team','团队'),contact:t('Contact us','联系我们')})
+const link=(url,label,cls='link')=>'<a class="'+cls+'" href="'+url+'">'+label+(url=='#contact'?up:arrow)+'</a>'
+const eye=s=>'<div class="eyebrow">'+s+'</div>'
+const movieBtn=()=>'<button class="btn ghost" onclick="watch()">'+play+t('Watch film','观看短片')+'</button>'
+const visual=(id,alt)=>'<img class="visual" loading="lazy" alt="'+alt+'" src="media/'+id+'.jpg">'
+const clip=id=>'<video class="visual" playsinline muted loop controls preload="none" poster="media/'+id+'.jpg" src="media/'+id+'.mp4"></video>'
+const intro=(a,b,c)=>'<div class="pale intro"><div class="wrap">'+eye(a)+'<h1 class="title">'+b+'</h1><p>'+c+'</p></div></div>'
+const banner=()=>'<div class="pale"><div class="wrap flex banner"><h2>'+t('Interested in a pilot?','有意开展试点？')+'</h2>'+link('#contact',nav().contact,'btn')+'</div></div>'
+function waves(){
+ let result='<svg class="waves" viewBox="0 0 1500 800" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fade"><stop stop-color="#83cbff" stop-opacity=".16"/><stop offset=".38" stop-color="#59b7ff" stop-opacity=".04"/><stop offset=".76" stop-color="#388dff" stop-opacity=".22"/><stop offset="1" stop-color="#2895ff" stop-opacity=".38"/></linearGradient></defs>'
+ for(let j=0;j<45;j++)result+='<path stroke="url(#fade)" stroke-width="1" d="M-40 '+(423+j*6)+' C410 '+(800-j*3)+' 570 '+(380+j*7)+' 970 '+(510+j*2)+' S1380 '+(355-j*7)+' 1590 '+(280-j*6)+'"/>'
+ return result+'</svg>'
+}
+function home(){
+ const stats=[['20','kW',t('Peak heat absorption','峰值吸热功率')],['600','kJ',t('Heat stored in 30 s','30 秒储热量')],['120','s',t('Regeneration time','再生时间')],['11.2','L',t('Active stack volume','有效叠层体积')]]
+ return `<section class="hero">${waves()}<div class="wrap"><div class="stage"><div class="copy">${eye(t('Liquid cooling for AI racks','AI 机柜液冷技术'))}
+ <h1>${t('Buffer heat.<br><em>Protect compute.</em>','缓冲热峰，<br><em>守护算力。</em>')}</h1>
+ <p>${t('ThermalPulse-X stores excess heat during brief power spikes in liquid-cooled AI racks and releases it when cooling capacity returns.','ThermalPulse-X 在液冷 AI 机柜内吸收瞬时热峰，等冷却系统有余量时，再将储存的热量释放。')}</p>
+ <div class="actions">${link('#technology',t('Explore technology','探索技术'),'btn')}${movieBtn()}</div></div>
+ <div class="product"><video id="module" muted playsinline loop poster="media/module.jpg" src="media/module.mp4" aria-label="${t('Rotating 3D model of the storage module','储热模块三维旋转展示')}"></video></div><button class="motion" onclick="toggleMotion()"></button></div>
+ <div class="metrics">${stats.map(([a,b,c],i)=>`<div class="stat">${icons[i]}<div><strong>${a} <span>${b}</span></strong><small>${c}</small></div></div>`).join('')}</div>
+ <p class="note">${t('Design targets for one rack. Full-rack testing is pending.','以上为单机柜设计目标，整柜测试尚待开展。')}</p></div></section>
+ ${story()}`
+}
+let phase=1
+function jump(id){document.getElementById(id).scrollIntoView({behavior:paused?'instant':'smooth'})}
+function phases(){return [
+[1,t('Standby','待机'),t('Keep the storage ready','把储热容量留给热峰'),t('The rack’s main loop continuously supplies the GPU cold plates. A normally closed valve keeps warm return fluid out of the storage branch so the paraffin stays solid until it is needed.','机柜主路持续向 GPU 冷板供液。储热支路的阀门平时关闭，避免温热回液提前熔化石蜡，消耗下一次热峰所需的储热容量。'),t('Cold plates → main return → CDU','冷板 → 回液主管 → CDU')],
+[7,t('Heat spike','热峰吸收'),t('Intercept heat before it reaches the CDU','在回液进入 CDU 前截取热量'),t('At our reference operating point, about 42 of the rack’s 138 liters per minute enter the bypass. The hotter stage absorbs heat first. As the liquid cools, the second stage can still draw heat from it. The branch then rejoins the main return.','在参考工况下，单柜流量为 138 L/min，其中约 42 L/min 进入支路。高温级先吸收热量，液温下降后，低温级仍能继续吸热。支路出口的冷却液随后与主路回液汇合，进入冷却液分配单元（CDU）。'),t('57.4°C inlet → 54°C stage → 50°C stage → 50.3°C target outlet','57.4°C 入口 → 54°C 级 → 50°C 级 → 目标出口 50.3°C')],
+[9,t('Recovery','反向再生'),t('Restore capacity between workloads','趁负载回落恢复储热容量'),t('When cooling capacity becomes available, 45°C supply fluid enters the cooler stage first. Starting there gives the 50°C material the coldest available fluid. The warmer 54°C stage can still release heat downstream. Only the bypass reverses.','当冷站恢复余量，45°C 供液先进入 50°C 级，让温差较小的低温级优先接触最冷的供液。即使冷却液已经升温，后面的 54°C 级仍有温差可以放热。只有支路反向，主路供液方向保持不变。'),t('45°C supply → 50°C stage → 54°C stage → heat rejection','45°C 供液 → 50°C 级 → 54°C 级 → 冷站排热')],
+[1,t('Control fault','控制故障'),t('Isolate the storage branch','隔离储热支路'),t('If control power fails, the branch valve is designed to close. The main return path remains open. The rack loses the extra buffer and must rely on its existing cooling and power controls. This behavior needs hardware testing.','如果控制电源失效，设计要求支路阀门自动关闭，主回液通道保持畅通。机柜将暂时失去额外的热缓冲，依靠原有制冷和功率控制运行。实际关阀时间和主路流量变化仍需硬件测试。'),t('Branch closed · Main cooling path open','支路关闭 · 主路保持畅通')]]}
+function phaseView(){
+ const [id,label,title,body,flow]=phases()[phase]
+ return `<div>${phase===3?visual('view1',label):clip('view'+id)}<p class="note">${t('Concept model · Branch temperatures are design values.','概念模型 · 支路温度为设计值。')}</p></div><div><h3>${title}</h3><p>${body}</p><div class="flow">${flow}</div></div>`
+}
+function changePhase(i){
+ phase=i;document.querySelectorAll('.phasebar button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ $('#phaseView').innerHTML=phaseView();if(!paused)$('#phaseView video')?.play().catch(()=>{})
+}
+function story(){
+ const navs=[['why',t('Background','项目背景')],['cycle',t('Solution','解决方案')],['novel',t('Innovation','核心创新')],['compare',t('Alternatives','方案对比')]]
+ const figures=[['60',t('AI computing','AI 计算')],['20',t('Facility overhead','设施开销')],['10',t('Rack losses','机柜损耗')],['10',t('Operating losses','运行损失')]]
+ return `<div class="wrap quick">${navs.map(([id,name])=>`<button onclick="jump('${id}')">${name} ↓</button>`).join('')}</div>
+ <section class="wrap block story" id="why">${eye(t('01   /   Background','01   /   项目背景'))}
+ <h2>${t('Why thirty seconds matter','为什么要关注这三十秒？')}</h2>
+ <div class="grid"><div><p>${t('When a batch of AI requests arrives, many GPUs can draw more power at once. Their cold plates transfer the heat into liquid immediately. The warmed liquid must then travel through the rack and the coolant distribution unit (CDU) before the facility can reject the heat outdoors.','当一批 AI 推理请求同时到达，多块 GPU 的用电功率可能一起上升。冷板很快把热量传给冷却液，但热量还要经过机柜管路、冷却液分配单元（CDU）和设施侧回路，最后才能排到室外。')}</p>
+ <p>${t('One valve-control model cited in our brief reports a response delay of 38.3–41.3 seconds. A 30-second burst could be over before the valve responds fully. We chose that burst as a design case. A pilot would use the site’s own logs to set the duration.','创新简报引用的一项阀门控制模型给出了 38.3–41.3 秒的响应滞后。一次持续 30 秒的热峰可能在阀门充分响应前就已结束。我们用 30 秒作为设计工况，实际部署时还要依据站点日志校准。')}</p></div>${clip('rack')}</div>
+ <div class="grid power"><div><h3>${t('Where 100 MW goes','100 MW 的电用在哪里？')}</h3><div class="split">${figures.map(([n],i)=>`<b style="width:${n}%">${n}</b>`).join('')}</div>${figures.map(([n,v])=>`<div class="flex allocation"><span>${v}</span><strong>${n} MW</strong></div>`).join('')}<p class="note">${t('NVIDIA reference example. Facility overhead includes loads beyond cooling.','英伟达参考案例。设施开销还包含制冷以外的负载。')}</p></div>
+ <div><h3>${t('Cooling and computing share a power limit','制冷和计算共用一个供电上限')}</h3><p>${t('Near the site limit, extra fan and pump demand can leave less power for GPUs. Operators can hold coolant colder all day or limit GPU power at busy times. The first choice can raise operating costs. The second can delay paid inference requests.','接近全站供电上限时，风机和水泵临时增加的用电会挤占 GPU 的可用功率。运营商可以全天压低供液温度，也可以在繁忙时段限制 GPU 功率。前者可能增加运行成本，后者可能让付费推理请求错过交付时限。')}</p>
+ <p>${t('ThermalPulse-X is designed for operators with short, repeated peaks and enough spare cooling between them to reset the buffer.','因此，我们优先服务热峰短而频繁、且两次热峰之间有足够冷量完成再生的 GPU 云服务商。')}</p></div></div>
+ <p class="ref">${t('Background sources','背景资料')} · STULZ, <cite>End-to-End Cooling</cite>, pp. 5–9 · <a href="https://developer.nvidia.com/blog/maximizing-ai-factory-performance-per-watt-with-nvidia-dsx-maxlps/" target="_blank" rel="noopener">NVIDIA DSX ↗</a> · <a href="https://www.mdpi.com/2075-5309/16/9/1752" target="_blank" rel="noopener">Buildings 16(9), 1752 ↗</a></p></section>
+ <section class="pale story" id="cycle"><div class="wrap block">${eye(t('02   /   Solution','02   /   解决方案'))}<h2>${t('Store heat now. Release it later.','热峰来时储热，负载回落后排热。')}</h2>
+ <p class="lead">${t('A parallel branch on the rack return line gives heat a place to go while the cooling plant catches up. Explore what the valves and materials do in each operating state.','我们在机柜回液管路上增加一条并联支路。冷站还没来得及响应时，支路内的相变材料先接住热量。选择下方工况，查看阀门、冷却液和储热材料如何配合。')}</p>
+ <div class="phasebar">${phases().map(([,v],i)=>`<button aria-pressed="${phase===i}" onclick="changePhase(${i})">${v}</button>`).join('')}</div>
+ <div class="grid" id="phaseView" aria-live="polite">${phaseView()}</div>${link('#technology',t('Explore the six engineering views','查看六个技术分解动画'))}</div></section>
+ <section class="wrap block story" id="novel">${eye(t('03   /   Innovation','03   /   核心创新'))}<h2>${t('Designing for the tenth spike','让第十次热峰也有容量可用')}</h2>
+ <div class="cards">${[
+ [1,t('Trigger before the water warms','用功率变化提前预警'),t('Rack power can rise before the temperature sensor sees warmer liquid. The controller uses this early signal, then checks return temperature, site power headroom and remaining storage before opening the valve. This saves capacity for peaks that threaten compute.','机柜功率可能先于回液温度上升。控制器用功率突变提前预警，再核对回液温度、全站供电余量和剩余储热容量，决定是否开阀。这样可以把有限的储热容量留给真正可能影响计算的热峰。')],
+ [4,t('Shorten the path into the wax','缩短热量进入石蜡的路径'),t('Pure wax melts slowly at its core. Expanded graphite conducts heat inward, while coolant touches both faces of each sealed 0.8 mm sheet. Eighteen parallel units carry 20 sheets each, bringing 360 sheets into contact with the flow.','纯石蜡导热慢，表面已经熔化时，片芯可能还没充分吸热。膨胀石墨把热量导向内部，0.8 毫米密封复合薄片让冷却液从两面传热。18 个并联单元各容纳 20 片，合计 360 片。')],
+ [10,t('Reverse the order to reset','按温区反向再生'),t('A single melting temperature limits how much heat can transfer as the fluid cools. Two stages maintain a temperature difference along the path. Reversing their order during recovery gives the cooler stage first access to fresh coolant, helping it freeze again.','若只用一个熔点，液温逐渐接近熔点时，传热就会减慢。两级材料让回液在后半程仍有温差可用。再生时倒转顺序，让更难凝固的低温级优先得到冷供液，为下一次吸热做准备。')]
+ ].map(([id,a,b])=>`<article>${visual('view'+id,a)}<h3>${a}</h3><p>${b}</p>${link('#technology/'+id,t('View animation','查看动画'))}</article>`).join('')}</div></section>
+ <section class="wrap story compare" id="compare">${eye(t('04   /   Alternatives','04   /   方案对比'))}<h2>${t('Where a thermal buffer fits','在哪些场景值得增加热缓冲？')}</h2>
+ ${rows([[t('Cooling controls','软件调度'),t('Software can shift workloads and adjust pump speeds without extra plumbing. If a short heat pulse remains after tuning, storage adds physical heat capacity near the rack.','软件可通过调整任务和泵速优化运行，无需新增管路。若调度后仍有短时热峰，储热支路能在机柜附近增加可用热容量。')],[t('Batteries and supercapacitors','电池与超级电容'),t('Electrical storage can help meet a sudden power demand. The GPUs still produce heat, so the cooling loop needs its own way to absorb that pulse.','电储能能补足瞬时供电需求，GPU 产生的热量仍会进入冷却回路。两类储能可以配合，分别处理用电和排热问题。')],[t('Liquid buffer tanks','储液罐'),t('For 600 kJ, our brief estimates about 74 L of coolant at a 2°C swing, or about 12 L at 12.4°C. The proposed 11.2 L active stack has the strongest volume case when little temperature swing is available. Enclosure and piping are extra.','按简报估算，储存 600 kJ 热量，若只允许 2°C 温升，约需 74 L 冷却液；若能利用 12.4°C 温差，则约需 12 L。相变方案的空间优势主要出现在窄温差工况。11.2 L 仅指有效叠层，另需封装和管路空间。')]])}
+ <div class="outcome"><h3>${t('How we will measure success','如何判断它是否真的有用？')}</h3><p>${t('The 20 kW target describes heat absorbed, not electricity saved. At the same compute load, we will measure net peak electrical demand including pumps and fans. At the same site power limit, we will count inference requests completed on time. If there is no recovery window, the buffer can fill up and sustained cooling is still required.','20 kW 是吸热功率目标，不能直接算成节省的电功率。我们计划在计算负载相同时测量包含泵和风机的峰值净用电功率，再在全站供电上限相同时比较按时完成的推理请求数。若负载一直居高不下，储热容量会耗尽，持续散热仍要靠冷站。')}</p>${link('#research',t('Try the calculation and see the test plan','试算再生时间，查看验证计划'))}</div></section>`
+}
+function steps(){return [
+ [1,t('Rack bypass','机柜旁路'),t('The cold plates keep their primary flow. During a spike, the design routes 30% of the hot return, about 42 L/min, through the storage branch. The branch is designed to close on loss of power.','主路持续向冷板供液。热峰期间，设计分流比例为热回液的 30%，约 42 L/min。支路阀门在断电时自动关闭。')],
+ [2,t('18 parallel units','18 个并联单元'),t('A common header distributes coolant across 18 units. Each holds 20 sealed sheets, for a total of 360 sheets in the active stack.','入口集管将冷却液分配到 18 个单元，每个单元包含 20 片密封薄片，有效叠层共计 360 片。')],
+ [4,t('0.8 mm sheets','0.8 毫米薄片'),t('Aluminum walls separate the coolant from the composite. Liquid flows along both faces so heat has a short path to the core.','铝壁将冷却液和复合材料隔离。双面通液缩短了热量从表面传至片芯的距离。')],
+ [5,t('Graphite and paraffin','石墨与石蜡'),t('Paraffin stores latent heat as it melts. Expanded graphite forms pathways that help heat reach the center of the wax.','石蜡熔化时吸收潜热。膨胀石墨构成导热通路，帮助热量传至石蜡内部。')],
+ [7,t('Two temperature zones','双温区吸热'),t('Return liquid reaches the 54°C stage first, then the 50°C stage. The design target is 20 kW of additional heat uptake for 30 seconds.','回液先经过 54°C 级，再进入 50°C 级，设计目标是在 30 秒内吸收 20 kW 的额外热负荷。')],
+ [10,t('Reverse regeneration','反向再生'),t('Only the bypass reverses. A 45°C supply reaches the 50°C stage first, then the 54°C stage. With 5 kW of spare cooling, the goal is to recover at least 95% of usable capacity in 120 seconds.','仅支路反向。45°C 供液先经过 50°C 级，再进入 54°C 级。在有 5 kW 富余冷量时，目标是在 120 秒内恢复至少 95% 的可用容量。')]
+]}
+function technology(){return intro(nav().technology,t('Inside ThermalPulse-X','走进 ThermalPulse-X'),t('Follow the coolant from the rack to the storage material and back. Select a stage to see its animation.','跟随冷却液从机柜进入储热材料，再返回系统。选择各步骤查看动画。'))+`<section class="wrap block steps"><div>${steps().map(([id,a,b],i)=>`<button class="step ${stage===i?'active':''}" aria-pressed="${stage===i}" onclick="selectStep(${i})"><span>0${i+1}</span>${a}<p>${b}</p></button>`).join('')}</div><div><div id="scene">${clip('view'+steps()[stage][0])}</div><div class="actions"><a class="btn" id="launch" href="${studioUrl()}">${t('Launch 3D simulator','打开三维仿真')}${up}</a>${movieBtn()}</div><p class="note">${t('Concept visualization. The interactive model has its own language switch and requires WebGL 2.','以上为概念演示。交互模型内可切换语言，需要支持 WebGL 2 的浏览器。')}</p></div></section>`+banner()}
+function studioUrl(){return 'media/studio.html?lang='+(zh?'zh':'en')+'&topic='+steps()[stage][0]}
+function selectStep(i){
+ stage=i;document.querySelectorAll('.step').forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',i===j)})
+ $('#launch').href=studioUrl();$('#scene').innerHTML=clip('view'+steps()[i][0]);$('#scene video').play().catch(()=>{})
+ if(innerWidth<=880)$('.step.active').scrollIntoView({block:'start',behavior:paused?'instant':'smooth'})
+}
+function rows(r){return r.map(([a,b])=>'<div class="row"><h3>'+a+'</h3><p>'+b+'</p></div>').join('')}
+function research(){return intro(nav().research,t('What we know so far','研发与验证进展'),t('Early material tests informed the design. The rack figures below are engineering targets that still need experimental verification.','初步材料试验为设计提供了方向。下方机柜级参数均为工程目标，仍需实验验证。'))+`
+<section class="wrap grid block"><div>${eye(t('Industry context','行业背景'))}<h2>${t('From chip to dry cooler','从芯片到干冷器')}</h2><p>${t('The STULZ white paper describes an interconnected cooling system. Flow through cold plates, distribution across racks, and outdoor heat rejection all affect one another. We chose to study the rack return line because a short pulse can be stored there before it reaches the facility loop.','STULZ 白皮书将液冷系统视为互相连接的整体。冷板流量、机柜间的配液以及室外排热相互影响。我们选择研究机柜回液管路，以便在热峰传到设施侧之前暂存一部分热量。')}</p>
+<p class="ref">STULZ GmbH · <cite>End-to-End Cooling: The Key to Resilient AI Data Centers</cite> · ${t('September 2026, pp. 5–9. Industry context only.','2026 年 9 月，第 5–9 页。仅用于行业背景。')}</p></div>${clip('view11')}</section>
+<section class="pale"><div class="wrap block">${eye(t('Design calculation','设计计算'))}<h2>20 kW × 30 s <em>= 600 kJ</em></h2><p>${t('The module delays heat rejection. The cooling plant must still remove the stored energy. At a constant 5 kW of spare cooling, removing 600 kJ would take 120 seconds under ideal conditions.','模块把排热推迟到低谷时段，冷站仍需带走储存的热量。理想条件下，持续利用 5 kW 富余冷量带走 600 kJ 热量需要 120 秒。')}</p>${calculator()}</div></section>
+<section class="wrap block">${eye(t('Validation roadmap','验证计划'))}<h2>${t('From samples to a full rack','从材料试样到整柜')}</h2>${rows([
+ [t('Initial observation','初步观察'),t('Our team observed a faster thermal response in paraffin samples containing expanded graphite than in pure wax. The size of that effect remains to be quantified.','团队初步观察到膨胀石墨与石蜡复合试样的热响应快于纯石蜡，具体改善幅度尚待量化。')],
+ [t('Planned · 8 g samples','计划 · 8 克试样'),t('Compare sealed composite and pure wax samples in five randomized paired trials. Correct for the empty pouch and report net heat absorbed per gram with a 95% confidence interval.','开展五轮随机配对试验，对比密封复合试样和纯石蜡，扣除空袋影响，并报告单位质量净吸热量及 95% 置信区间。')],
+ [t('Target · One unit','目标 · 单个单元'),t('On the tenth cycle, test whether one of the 18 units can still absorb 33.3 kJ during a 30-second pulse. Measure the recovered capacity after regeneration.','在第十轮热峰中，测试一个单元能否在 30 秒内持续吸收 33.3 kJ，并测量再生后的可用容量。')],
+ [t('Next · Rack pilot','下一步 · 机柜试点'),t('Compare against conventional liquid cooling under matched inlet and pump conditions. Track pressure drop, stored heat and cooling power through the complete cycle. A live server-room test has not yet taken place.','在相同入口和泵工况下与常规液冷对比，记录整个周期的压降、储热量和制冷功率。目前尚未进行真实机房试验。')]])}</section>`+banner()}
+function team(){return intro(t('Conrad Challenge · Innovation Brief','康莱德挑战赛 · 创新简报'),t('Meet the team','认识我们的团队'),t('Five students working on one question. How much more computing can a data center support with the power it already has?','我们是五名学生，关注同一个问题。在供电上限不变的前提下，数据中心还能释放多少算力？'))+`<section class="wrap grid block">${clip('view9')}<div>${eye(t('Our first redesign','第一次重新设计'))}<h2>${t('The tenth heat spike','第十次热峰')}</h2><p>${t('Our first design used 30°C coolant to reset wax that melts around 28–30°C. Modeling showed the wax might not freeze again. We changed the temperature stages and reversed the branch flow to address repeated spikes.','初版方案希望用 30°C 的冷却液让熔点在 28–30°C 的石蜡重新凝固。建模表明这很难可靠实现。为了应对反复出现的热峰，我们修改了温区，并引入支路反向再生。')}</p><div class="actions">${movieBtn()}</div></div></section><section class="wrap" style="padding-bottom:76px">${rows([
+ ['Xinyang Xia',t('Team captain · Mechanical design, prototyping and reliability','队长 · 机械设计、原型制作与可靠性')],
+ ['Xuanyi Liu',t('Physics · Thermodynamics and phase-change materials','物理 · 热力学与相变材料')],
+ ['Ziqing Yang',t('Applied physics · Thermal design and device architecture','应用物理 · 热设计与装置结构')],
+ ['Mingxi Zhu',t('Communication · Technical storytelling and presentations','项目传播 · 技术表达与演示')],
+ ['Zhen Xu',t('Strategy · Market analysis and commercial planning','策略 · 市场分析与商业规划')]])}</section>`+banner()}
+let pulse=30,spare=5
+function calculator(){return `<div class="calc" id="calc"><div>
+<label>${t('Pulse duration','热峰时长')} <b id="dur"></b><input type="range" min="5" max="30" step="1" value="${pulse}" oninput="pulse=+this.value;recalc()"></label>
+<label>${t('Spare cooling power','富余冷量')} <b id="power"></b><input type="range" min="1" max="10" step="0.5" value="${spare}" oninput="spare=+this.value;recalc()"></label>
+<button onclick="pulse=30;spare=5;recalc()">↺ ${t('Restore design values','恢复设计参数')}</button></div>
+<div><small>${t('Heat stored at 20 kW','20 kW 下的储热量')}</small><output id="heat"></output><div class="meter"><div></div></div><small>${t('Ideal recovery time','理想再生时间')}</small><output id="recovery"></output><p class="note">${t('Stored heat divided by spare cooling power. This estimate assumes constant power and ignores heat transfer losses.','储热量除以富余冷量。按恒定功率估算，未计传热损失。')}</p></div></div>`}
+function recalc(){
+ const range=document.querySelectorAll('.calc input');range[0].value=pulse;range[1].value=spare
+ $('#dur').textContent=pulse+' s';$('#power').textContent=spare+' kW';$('#heat').textContent=20*pulse+' / 600 kJ';$('.meter div').style.width=pulse/30*100+'%';$('#recovery').textContent=Math.round(200*pulse/spare)/10+' s'
+}
+const copyIcon=svg('<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/>')
+function contact(){
+ const questions=[
+ [t('Can we arrange a rack pilot?','可以合作进行实柜测试吗？'),t('We are looking for pilot partners. Tell us about your test rack, available cooling capacity and what you would like to measure.','我们正在寻找试点合作方。欢迎介绍测试机柜、可用冷量和希望验证的指标。')],
+ [t('What has been tested?','目前完成了哪些测试？'),t('We have compared material samples. Full-rack performance remains a design target.','我们已对材料试样进行初步对比，整柜性能仍为设计目标。')+link('#research',nav().research)],
+ [t('Can I explore the design first?','可以先了解产品结构吗？'),t('Follow six animated views or launch the interactive 3D simulator.','查看六个结构与运行步骤，或打开三维交互仿真。')+link('#technology',nav().technology)]]
+ const copy=t('Copy email address','复制邮箱地址')
+ return `<section class="inquiry"><div class="wrap grid contact"><div>${eye(nav().contact)}<h1 class="title">${t('Talk to the team','联系项目团队')}</h1>
+ <p>${t('Ask about the thermal design, compare lab notes or propose a pilot for your liquid-cooled rack.','欢迎交流热设计与实验方法，或与我们讨论液冷机柜试点合作。')}</p>
+ <div class="direct"><div class="flex"><div><small>${t('Team contact','项目联系邮箱')}</small><a class="link email" href="mailto:${email}">${email} ${up}</a></div>
+ <button class="iconBtn" title="${copy}" aria-label="${copy}" onclick="copyText(email,'status')">${copyIcon}</button></div><div role="status" class="status" id="status"></div></div>
+ <div class="help">${questions.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')}</div></div>
+ <form onsubmit="compose(event)"><h3>${t('Write an inquiry','填写咨询内容')}</h3>
+ <div class="pair"><label>${t('Name','姓名')}<input name="sender" autocomplete="name" required maxlength="80" pattern=".*\\S.*" placeholder="${t('Your name','你的姓名')}"></label>
+ <label>${t('Email address','联系邮箱')}<input name="reply" placeholder="name@example.com" type="email" autocomplete="email" required maxlength="150"></label></div>
+ <label>${t('Topic','咨询主题')}<select name="topic" onchange="updateHint()">${[t('Technical question','技术咨询'),t('Lab collaboration','实验合作'),t('Pilot project','试点项目'),t('Other','其他')].map(v=>'<option>'+v+'</option>').join('')}</select></label>
+ <label><span class="count"></span>${t('Message','留言')}<textarea rows="5" name="message" maxlength="800" required oninput="updateHint()"></textarea></label>
+ <p class="tip">${t('Your email app will open a draft for you to review and send. This website does not store your message.','点击下方按钮后，请在邮件应用中确认并发送。本站不会上传或保存留言。')}</p>
+ <button class="btn">${path('M3 5h18v14H3zM3 5l9 8 9-8')}${t('Open email draft','打开邮件草稿')}${up}</button>
+ <div class="secondary"><button type="button" onclick="copyDraft(this.form)">${copyIcon}${t('Copy draft','复制草稿')}</button><button type="button" onclick="downloadDraft(this.form)">${path('M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5')}${t('Download text','下载文本')}</button></div>
+ <div role="status" class="status" id="feedback"></div></form></div></section>`
+}
+function updateHint(){
+ const m=$('form textarea[name=message]')
+ m.placeholder=[t('Which part of the cooling cycle would you like to discuss?','你想了解冷却循环中的哪个环节？'),t('Describe your test equipment and the material you want to compare.','请介绍实验设备和想对比的材料。'),t('Describe your rack load, coolant temperatures and pilot goals.','请介绍机柜负载、供回液温度和试点目标。'),t('How can we help?','请简述你的需求。')][$('select').selectedIndex]
+ $('.count').textContent=m.value.length+' / 800';m.setCustomValidity(m.value&&!m.value.trim()?t('Please enter a message.','请输入留言内容。'):'');$('#feedback').textContent=''
+}
+async function copyText(value,id){
+ const result=document.getElementById(id)
+ try{await navigator.clipboard.writeText(value)}
+ catch{
+  const field=document.createElement('textarea');field.value=value;result.replaceChildren(field);field.select()
+  if(!document.execCommand('copy')){result.prepend(t('Select and copy the text below.','请手动复制下方内容。'));return}
+ }
+ result.textContent=id==='status'?t('Email address copied.','已复制邮箱地址。'):t('Draft copied. Paste it into your email app.','已复制草稿，请粘贴至邮件应用。')
+}
+function copyDraft(f){if(!f.reportValidity())return;const d=draft(f);copyText(email+'\n'+d.subject+'\n\n'+d.body,'feedback')}
+function draft(form){let v=Object.fromEntries(new FormData(form));return {subject:'ThermalPulse-X / '+v.topic,body:v.message+'\n\n'+v.sender+'\n'+v.reply}}
+function compose(e){e.preventDefault();let d=draft(e.target);$('#feedback').textContent=t('If no email app opens, copy the draft and send it to ','若未打开邮件应用，请复制草稿并发送至 ')+email;location.href='mailto:'+email+'?subject='+encodeURIComponent(d.subject)+'&body='+encodeURIComponent(d.body)}
+function downloadDraft(f){if(!f.reportValidity())return;let d=draft(f),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([email+'\n'+d.subject+'\n\n'+d.body],{type:'text/plain;charset=utf-8'}));a.download='ThermalPulse-X.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+function watch(){let m=$('#film');m.showModal();m.querySelector('video').play().catch(()=>{})}
+$('#film').onclose=()=>$('#film video').pause()
+function toggleMotion(){paused=!paused;motion()}
+function motion(){let v=$('#module'),b=$('.motion');if(!v)return
+ b.innerHTML=paused?path('M6 4v16l13-8z'):path('M9 5v14M15 5v14');b.title=paused?t('Play animation','播放动画'):t('Pause animation','暂停动画');b.setAttribute('aria-label',b.title)
+ if(paused)v.pause();else v.play().catch(()=>{if(v.isConnected&&v.paused){paused=true;motion()}})
+}
+function render(switching=false){
+ let [key,id]=location.hash.slice(1).split('/'),dict=nav()
+ if(!Object.hasOwn(dict,key))key='overview'
+ let form=$('form'),saved=form&&switching?Object.fromEntries(new FormData(form)):null,ix=form?.querySelector('select').selectedIndex
+ document.documentElement.lang=zh?'zh-CN':'en';document.title='ThermalPulse-X | '+dict[key]
+ if(!switching)stage=Math.max(0,steps().findIndex(row=>row[0]===Number(id)))
+ $('#bar').innerHTML=logo+'<nav>'+Object.entries(dict).map(([k,v])=>'<a href="#'+k+'" '+(key===k?'class="active" aria-current="page"':'')+(k==='contact'?' data-contact':'')+'>'+v+'</a>').join('')+'</nav><div class="tools"><button class="lang" onclick="zh=!zh;render(true)">'+svg('<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/>')+t('中文','EN')+'</button>'+link('#contact',dict.contact,'btn small')+'<button aria-label="'+t('Menu','菜单')+'" class="menu" aria-expanded="false" onclick="this.setAttribute(\'aria-expanded\',document.querySelector(\'nav\').classList.toggle(\'show\'))">'+path('M3 6h18M3 12h18M3 18h18')+'</button></div>'
+ $('#page').innerHTML=({overview:home,technology,research,team,contact})[key]()
+ $('#foot').innerHTML=logo+'<small>© 2026 ThermalPulse-X　·　Conrad Challenge</small><a href="#contact">'+dict.contact+' '+up+'</a>'
+ if(saved){for(let k of ['sender','reply','message'])$('form').elements[k].value=saved[k];$('select').selectedIndex=ix}
+ if(!switching){scrollTo(0,0);if(!paused)$('#page').animate([{opacity:.35},{opacity:1}],{duration:280})}
+ if($('form'))updateHint();if($('#calc'))recalc();motion();if(!paused)document.querySelectorAll('main video.visual').forEach(v=>v.play().catch(()=>{}))
+}
+window.addEventListener('hashchange',()=>{$('#film').close();render()})
+document.addEventListener('click',e=>{let a=e.target.closest('a');if(a&&a.hash===location.hash&&a.hash){$('nav').classList.remove('show');$('.menu').setAttribute('aria-expanded','false');scrollTo(0,0)}})
+render()
+if(/^#technology[/]\d+[/](zh|en)$/.test(location.hash)){
+ history.replaceState(null,'','#technology/'+steps()[stage][0])
+ requestAnimationFrame(()=>$(innerWidth<881?'.step.active':'.steps').scrollIntoView({block:'start'}))
+}
+</script>
+<style>@media(min-width:881px){nav a[href="#contact"]{display:none}}</style>
+</body></html>
